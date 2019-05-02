@@ -4,7 +4,6 @@ Since the development of Bitcoin by Satoshi Nakamoto in 2009, decentralized ledg
 
 With the issuance of such a large number of assets on the Stellar network, assessing the trustworthiness of the ever increasing spectrum assets has become non-trivial. Traders and investors on the [Stellar Decentralized Exchange](https://www.stellar.org/developers/guides/concepts/exchange.html) (a.k.a SDEX) face an ever more difficult task of sorting through the multitude of assets and assessing them for their trustworthiness so as to avoid the numerous scams that have naturally arisen. As time goes on, distinguishing between honest tokens and scam tokens becomes increasingly more difficult.
 
-We propose a system herein to:   
-Incentivize parties on the Stellar network to communicate their opinions regarding the trustworthiness of issues democratically, as votes;
+The goal of the Stellar Assets Registry is to incentivize parties on the Stellar network to communicate their opinions regarding the trustworthiness of issues democratically, as votes;
 Tally and store the votes trustlessly, decentrally and accessibly in real-time, so that they may be displayed to users of the SDEX universally, regardless of interface or platform.
 The system uses a Stellar token ("VOTE"). Users purchase and send Votes to one of two wallets associated with issues ("Polls"), one for up-votes, the other for down-votes. Poll addresses are calculated deterministically, based on the address of the underlying issue, so that any user may create them at will.
