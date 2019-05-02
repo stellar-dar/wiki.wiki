@@ -1,4 +1,4 @@
-> An introductory paper to Stellar Assets Registry. Introduced prior to implementation.
+> An introductory paper to the Stellar Assets Registry. Created prior to implementation.
 
 Since the development of Bitcoin by Satoshi Nakamoto in 2009, decentralized ledger technology has come a long way with the introduction of many decentralized networks using a variety of protocols focused on various use cases. Among the most prominent networks introduced since, is [Stellar](https://github.com/stellar). Stellar uses the [Stellar Consensus Protocol](https://www.stellar.org/developers/guides/concepts/scp.html) to enable anyone to easily tokenize arbitrary assets on a decentralized network. The Stellar public network (a.k.a Pubnet) was launched in 2015. Since the launch of Pubnet, the tokenization use-case has largely been substantiated, with tens of thousands of [assets](https://www.stellar.org/developers/guides/concepts/assets.html) having been issued on the network by a similarly large number of issuers.
 
