@@ -1,4 +1,4 @@
-> An introductory paper to the Stellar Assets Registry. Created prior to implementation.
+> An introductory paper to the Decentralized Asset Ranking for the Stellar network. Created prior to implementation.
 
 **Contents**
 
@@ -11,34 +11,43 @@ Since the development of Bitcoin by Satoshi Nakamoto in 2009, decentralized ledg
 
 With the issuance of such a large number of assets on the Stellar network, assessing the trustworthiness of the ever increasing spectrum of assets has become non-trivial. Traders and investors on the [Stellar Decentralized Exchange](https://www.stellar.org/developers/guides/concepts/exchange.html) (SDEX) face an ever more difficult task of sorting through the multitude of assets and assessing them for their trustworthiness so as to avoid the numerous scams that have naturally arisen. As time goes on, distinguishing between honest tokens and scam tokens becomes increasingly more difficult.
 
-The goal of the Stellar Assets Registry (SAR) is to incentivize parties on the Stellar network to communicate their opinions regarding the trustworthiness of assets democratically, as votes;
+The goal of the Decentralized Asset Ranking (DAR) is to incentivize parties on the Stellar network to communicate their opinions regarding the trustworthiness of assets democratically, as votes;
 Tally and store the votes trustlessly, decentrally and accessibly in real-time, so that they may be displayed to users of the SDEX universally, regardless of interface or platform.
 
 We hope that this system will allow the ever growing user community on the Stellar network to engage in voting on the ever crowing community of assets on the network. We expect that the growth of these two communities is correlated - thus allowing the voting mechanism to scale with the number of assets in an organic and democratic fashion.
 
 ## Philosophy
 
-The design behind SAR is intended to follow the following principles listed in order of importance. The design of the SAR should attempt to optimize all principles while always prioritizing the earlier principles over the later ones:
+The design behind DAR is intended to follow the following principles listed in order of importance. The design of the DAR should attempt to optimize all principles while always prioritizing the earlier principles over the later ones:
 
-1. **Democracy** The SAR should operate democratically. No party on the Stellar network may have an unpredictable advantage over another due to conditions external to the Stellar network. Rather, the voting on the SAR should be guided by transparent rules applied systematically to all.
+1. **Democracy** The DAR should operate democratically. No party on the Stellar network may have an unpredictable advantage over another due to conditions external to the Stellar network. Rather, the voting on the DAR should be guided by transparent rules applied systematically to all.
 
-2. **Accuracy** The SAR should accurately reflect the trustworthiness of assets on the Stellar network. The SAR should use any economic incentivization mechanism available on the Stellar network to ensure that all parties work together to achieve an accurate trustworthiness ranking for all assets.
+2. **Accuracy** The DAR should accurately reflect the trustworthiness of assets on the Stellar network. The DAR should use any economic incentivization mechanism available on the Stellar network to ensure that all parties work together to achieve an accurate trustworthiness ranking for all assets.
 
-3. **Simplicity** The SAR's mechanism's should be as simple as possible thus ensuring a reliability and predictability in its results. 
+3. **Simplicity** The DAR's mechanism's should be as simple as possible thus ensuring a reliability and predictability in its results. 
 
-4. **Availability** The SAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with the SAR should be able to easily do so without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SAR, should be able to find it on their favorite block explorer without the need of summing transaction results in series.
+4. **Availability** The DAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with the DAR should be able to easily do so without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the DAR, should be able to find it on their favorite block explorer without the need of summing transaction results in series.
 
 ## VOTE Tokens
-Central to the the SAR is a new Stellar asset labeled VOTE. Each VOTE token represents one vote on the SAR. In order to vote on the SAR, a party must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
+Central to the the DAR is a new Stellar asset labeled VOTE. Each VOTE token represents one vote on the DAR. In order to vote on the DAR, a party must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
 
-## Associated Voting Addresses
-> AVAs
-
-AVAs are the ballot boxes of the SAR. Each asset has two associated voting addresses, one for upvoting and the other for downvoting. These are called the asset's Associated Down Voting Address (ADVA) and Associated Up Voting Address (AUVA) respectively. AVAs for any assets can be generated by any party on the SDEX via a known algorithm (see generation guidelines below). The votes for an asset is defined as the balance of VOTE in the asset's AUVA whereas the votes against an asset is defined as the balance of VOTE in the asset's ADVA. Therefore, the net votes for an asset is equal to:
+## Voting Addresses
+Voting Addresses (VAs) are the ballot boxes of the DAR. Each asset has two associated voting addresses, one for upvoting and the other for downvoting. These are called the Associated Up Voting Address (uVA) and the Down Voting Address (dVA) respectively. VAs for any assets can be generated by any party on the SDEX via a known algorithm (see generation guidelines below). The votes for an asset is defined as the balance of VOTE in the asset's uVA. The votes against an asset is defined as the balance of VOTE in the asset's dVA. Therefore, the net votes for an asset is equal to:
 ```
-Net = AUVA VOTE - ADVA VOTE
+Net = uVA VOTE - dVA VOTE
 ```
-The algorithm for generating the AVAs is as follows:
 
-## Stellar Asset Registry Consortium
-> SARC
+## Generating Voting Addresses
+As mentioned above, **Democracy** is the the most important philosophy principle of the DAR. In order to ensure democratic operation of the DAR, it is critical to ensure that no party on the Stellar network can prevent voting for any asset on the network. In other words, any party on the Stellar network should be able to upvote or downvote any asset at any time. In constructing a voting address generation algorithm, we need to consider the various ways by which parties may be prevented from voting and ensure that they are mitigated.
+
+The first and most obvious factor that would prevent voting for an asset is if the voting addresses do not exist. If the creation of the voting addresses is relegated only to specific parties (e.g. the asset issuer), then those parties can prevent other parties from voting by simply failing to create the addresses. Therefore, any algorithm that is used to generate voting addresses must be public and deterministic. In other words, any party on the network, should they want to vote, must be able to create these addresses if they do not yet exist.
+
+Another, additional concern arises from the public, deterministic constraint - VA hijacking. Put simply, if anyone can create the VAs for any asset, then malicious parties could potentially hijack addresses by creating them before any other party and locking them before a VOTE trustline can be created. Therefore, any algorithm that is used to generate voting addresses must ensure that the voting addresses cannot be hijacked.
+
+Finally, parties could potentially be prevented from voting by VA tampering. If any party has control of these VAs, they could potentially, undo any votes sent to these addresses, thus effectively preventing other parties from voting. Therefore, any algorithm used to generate voting addresses must ensure that no party has control over the voting addresses.
+
+To meet these concerns we propose the following voting address generation algorithm:
+
+
+## Decentralized Asset Ranking Consortium
+> DARC
