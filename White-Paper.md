@@ -5,16 +5,39 @@
 - [Abstract](#abstract)
 - [Philosophy](#philosophy)
 
-# Abstract
+## Abstract
 
-Since the development of Bitcoin by Satoshi Nakamoto in 2009, decentralized ledger technology has come a long way with the introduction of many decentralized networks using a variety of protocols focused on various use cases. Among the most prominent networks introduced since, is [Stellar](https://github.com/stellar). Stellar uses the [Stellar Consensus Protocol](https://www.stellar.org/developers/guides/concepts/scp.html) to enable anyone to easily tokenize arbitrary assets on a decentralized network. The Stellar public network (a.k.a Pubnet) was launched in 2015. Since the launch of Pubnet, the tokenization use-case has largely been substantiated, with tens of thousands of [assets](https://www.stellar.org/developers/guides/concepts/assets.html) having been issued on the network by a similarly large number of issuers.
+Since the development of Bitcoin by Satoshi Nakamoto in 2009, decentralized ledger technology has come a long way with the introduction of many decentralized networks using a variety of protocols focused on various use cases. Among the most prominent networks introduced since, is [Stellar](https://github.com/stellar). Stellar uses the [Stellar Consensus Protocol](https://www.stellar.org/developers/guides/concepts/scp.html) to enable anyone to easily tokenize arbitrary assets on a decentralized network. The Stellar public network (Pubnet) was launched in 2015. Since the launch of Pubnet, the tokenization use-case has largely been substantiated, with tens of thousands of [assets](https://www.stellar.org/developers/guides/concepts/assets.html) having been issued on the network by a similarly large number of issuers.
 
-With the issuance of such a large number of assets on the Stellar network, assessing the trustworthiness of the ever increasing spectrum of assets has become non-trivial. Traders and investors on the [Stellar Decentralized Exchange](https://www.stellar.org/developers/guides/concepts/exchange.html) (a.k.a SDEX) face an ever more difficult task of sorting through the multitude of assets and assessing them for their trustworthiness so as to avoid the numerous scams that have naturally arisen. As time goes on, distinguishing between honest tokens and scam tokens becomes increasingly more difficult.
+With the issuance of such a large number of assets on the Stellar network, assessing the trustworthiness of the ever increasing spectrum of assets has become non-trivial. Traders and investors on the [Stellar Decentralized Exchange](https://www.stellar.org/developers/guides/concepts/exchange.html) (SDEX) face an ever more difficult task of sorting through the multitude of assets and assessing them for their trustworthiness so as to avoid the numerous scams that have naturally arisen. As time goes on, distinguishing between honest tokens and scam tokens becomes increasingly more difficult.
 
-The goal of the Stellar Assets Registry is to incentivize parties on the Stellar network to communicate their opinions regarding the trustworthiness of issues democratically, as votes;
+The goal of the Stellar Assets Registry (SAR) is to incentivize parties on the Stellar network to communicate their opinions regarding the trustworthiness of assets democratically, as votes;
 Tally and store the votes trustlessly, decentrally and accessibly in real-time, so that they may be displayed to users of the SDEX universally, regardless of interface or platform.
-The system uses a Stellar token ("VOTE"). Users purchase and send Votes to one of two wallets associated with issues ("Polls"), one for up-votes, the other for down-votes. Poll addresses are calculated deterministically, based on the address of the underlying issue, so that any user may create them at will.
 
 We hope that this system will allow the ever growing user community on the Stellar network to engage in voting on the ever crowing community of assets on the network. We expect that the growth of these two communities is correlated - thus allowing the voting mechanism to scale with the number of assets in an organic and democratic fashion.
 
-# Philosophy
+## Philosophy
+
+The design behind SAR is intended to follow the following principles listed in order of importance. The design of the SAR should attempt to optimize all principles while always prioritizing the earlier principles over the later ones:
+
+1. **Democracy** The SAR should operate democratically. No party on the Stellar network may have an unpredictable advantage over another due to conditions external to the Stellar network. Rather, the voting on the SAR should be guided by transparent rules applied systematically to all.
+
+2. **Accuracy** The SAR should accurately reflect the trustworthiness of assets on the Stellar network. The SAR should use any economic incentivization mechanism available on the Stellar network to ensure that all parties work together to achieve an accurate trustworthiness ranking for all assets.
+
+3. **Simplicity** The SAR's mechanism's should be as simple as possible thus ensuring a reliability and predictability in its results. 
+
+4. **Availability** The SAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with the SAR should be able to easily do so without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SAR, should be able to find it on their favorite block explorer without the need of summing transaction results in series.
+
+## VOTE Tokens
+Central to the the SAR is a new Stellar asset labeled VOTE. Each VOTE token represents one vote on the SAR. In order to vote on the SAR, a party must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
+
+## Associated Voting Addresses
+> AVAs
+AVAs are the ballot boxes of the SAR. Each asset has two associated voting addresses, one for upvoting and the other for downvoting. These are called the asset's Associated Down Voting Address (ADVA) and Associated Up Voting Address (AUVA) respectively. AVAs for any assets can be generated by any party on the SDEX (see generation guidelines below). The votes for an asset is defined as the balance of VOTE in the asset's AUVA whereas the votes against an asset is defined as the balance of VOTE in the asset's ADVA. Therefore, the net votes for an asset is equal to:
+```
+AUVA VOTE balance 
+
+The system uses a Stellar token ("VOTE"). Users purchase and send VOTEs to one of two wallets associated with issues ("Polls"), one for up-votes, the other for down-votes. Poll addresses are calculated deterministically, based on the address of the underlying issue, so that any user may create them at will.
+
+## Stellar Asset Registry Consortium
+> SARC
