@@ -4,6 +4,9 @@
 
 - [Abstract](#abstract)
 - [Philosophy](#philosophy)
+- [VOTE Tokens](#vote-tokens)
+- [Voting Addresses](#voting-addresses)
+- [Generating Voting Addresses](#generating-voting-addresses)
 
 ## Abstract
 
@@ -47,7 +50,18 @@ Another, additional concern arises from the public, deterministic constraint - V
 Finally, parties could potentially be prevented from voting by VA tampering. If any party has control of these VAs, they could potentially, undo any votes sent to these addresses, thus effectively preventing other parties from voting. Therefore, any algorithm used to generate voting addresses must ensure that no party has control over the voting addresses.
 
 To meet these concerns we propose the following voting address generation algorithm:
+1. Concatenate the asset issuing address and asset code. For example, using an asset issued by `GA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSAND` with code `ABCD` produces `GA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCD`.
+2. Complete the string for 64 bytes as follows. In cases where there are not enough letters, repeat the appropriate number of letters at the beginning of the string to complete to 64. In our example, we get `GA5XGA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCD`. In cases where there are too many letters (this is possible because Stellar assets can have codes up to 11 characters in length), remove the appropriate number of letters from the beginning of the string to get to 64. For example, if we use the same issuing address as in our example but with code 'ABCDEFGHIJK`, we get `XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDEFGHIJK`.
+3. Use the resultant 64 bytes obtained from step 2 as the entropy input in [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki#generating-the-mnemonic) to generate a mnemonic.
+4. Using [SEP-0005](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md), begin iterating accounts starting from hardened index `0'`, then `1'` and so forth. The first addresses that are either unlocked OR have a VOTE trustline are the asset's dVA and uVA in that order.
 
+## Activating Voting
+In order to vote on an asset, a party must determine the voting addresses of the asset using the algorithm above. Of course, we anticipate client applications will pre-calculate these addresses for users in order to support a satisfactory user experience. However, once an asset's VAs have been found, the party may find that one or both to the corresponding Stellar accounts do not actually exist on the blockchain. In this case, the party must activate voting prior to casting a vote. If a party casts a vote prior to activating voting, that vote will not be registered until voting for that asset is activated.
+
+The process of activating voting involves submitting a transaction to the Stellar network containing the following operations:
+1. Create the dVA account with a balance equal to at least `3 * base reserve`.
+2. Add the VOTE trustline to the dVA account.
+3. 
 
 ## Decentralized Asset Ranking Consortium
 > DARC
