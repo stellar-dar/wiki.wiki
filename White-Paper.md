@@ -51,6 +51,7 @@ To meet these concerns we propose the following algorithm for the generation of 
 2. Complete the string for 64 bytes as follows. In cases where there are not enough letters, repeat the appropriate number of letters at the beginning of the string to complete to 64. In our example, we get `GAGA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDUP`. In cases where there are too many letters (this is possible because Stellar assets can have codes up to 11 characters in length), remove the appropriate number of letters from the beginning of the string to get to 64. For example, if we use the same issuing address as in our example but with code `ABCDEFGHIJK`, we get `PWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDEFGHIJKUP`.
 3. Use the resultant 64 bytes obtained from step 2 as the entropy input in [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki#generating-the-mnemonic) to generate a mnemonic.
 4. Using [SEP-0005](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md), the set of addresses that span path `m/44'/148'/0'` to path `m/44'/148'/9007199254740991'` are considered the uVAs for asset `ABCD`.
+
 Finding dVAs is done using the same algorithm as described for finding uVAs except that the string `DOWN` is substituted for the string `UP`. Using our earlier example, we would use the value `GA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDDOWN` as the entropy input in step 3 above.
 
 ## Calculating The Voting Result
@@ -62,16 +63,16 @@ Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/14
 continue iterating and summing all balances until encountering an account that is has an `XLM` balance equal to `0` (i.e. is not activated). Downvotes are calculated similarly using the set of dVAs found in the previous section. The total voting result is then equal to the total upvotes minus the total downvotes.
 
 **Represented mathematically**:    
-The total upvotes and the total downvotes for an asset are respectively defined as:  
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG) and
+The total upvotes and the total downvotes for an asset are respectively defined as:
+  ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG) and
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_dva.PNG)  
-where  
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG) and
+where
+  ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG) and
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)
-are the vote balance of a qualifying uVA and dVA respectively.  
+  are the vote balance of a qualifying uVA and dVA respectively.  
 
-It follows then, that the voting result is equal to:  
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
+It follows then, that the voting result is equal to:
+  ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
 
 ## Activating Voting
 In order to vote on an asset, a party must determine the voting addresses of the asset using the algorithm above. Of course, we anticipate client applications will pre-calculate these addresses for users in order to support a satisfactory user experience. However, once an asset's VAs have been found, the party may find that one or both to the corresponding Stellar accounts do not actually exist on the blockchain. In this case, the party must activate voting prior to casting a vote. If a party casts a vote prior to activating voting, that vote will not be registered until voting for that asset is activated.
