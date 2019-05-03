@@ -1,4 +1,4 @@
-# Welcome to the Ethereum Wiki!
+# Welcome to the Stellar Assets Registry Wiki!
 
 > Stellar Assets Registry wiki covering all things related to the Stellar Assets Registry
 
