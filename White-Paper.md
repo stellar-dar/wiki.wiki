@@ -63,16 +63,17 @@ Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/14
 continue iterating and summing all balances until encountering an account that is has an `XLM` balance equal to `0` (i.e. is not activated). Downvotes are calculated similarly using the set of dVAs found in the previous section. The total voting result is then equal to the total upvotes minus the total downvotes.
 
 **Represented mathematically**:    
-The total upvotes and the total downvotes for an asset are respectively defined as:
-  ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG) and
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_dva.PNG)  
-where
-  ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG) and
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)
-  are the vote balance of a qualifying uVA and dVA respectively.  
+The total upvotes and the total downvotes for an asset are respectively defined as:  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG) and
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_dva.PNG)
 
-It follows then, that the voting result is equal to:
-  ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
+where  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG) and
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)  
+are the vote balance of a qualifying uVA and dVA respectively.  
+
+It follows then, that the voting result is equal to:  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
 
 ## Activating Voting
 In order to vote on an asset, a party must determine the voting addresses of the asset using the algorithm above. Of course, we anticipate client applications will pre-calculate these addresses for users in order to support a satisfactory user experience. However, once an asset's VAs have been found, the party may find that one or both to the corresponding Stellar accounts do not actually exist on the blockchain. In this case, the party must activate voting prior to casting a vote. If a party casts a vote prior to activating voting, that vote will not be registered until voting for that asset is activated.
