@@ -54,25 +54,25 @@ To meet these concerns we propose the following algorithm for the generation of 
 Finding dVAs is done using the same algorithm as described for finding uVAs except that the string `DOWN` is substituted for the string `UP`. Using our earlier example, we would use the value `GA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDDOWN` as the entropy input in step 3 above.
 
 ## Calculating The Voting Result
-Once the set uVAs is known, the following algorithm is followed to find the total upvotes:
+Once the set uVAs is known, the following algorithm is followed to find the total upvotes:  
 Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2' ...` and sum all balances of VOTE for addresses that satisfy the following two constraints:
    * The corresponding Stellar account has a VOTE trustline
    * The corresponding Stellar account has no signers (other than the master signer)
    * The corresponding Stellar account has all thresholds (including the master threshold) set to `0`.
 continue iterating and summing all balances until encountering an account that is has an `XLM` balance equal to `0` (i.e. is not activated). Downvotes are calculated similarly using the set of dVAs found in the previous section. The total voting result is then equal to the total upvotes minus the total downvotes.
 
-Represented mathematically:
-If the VOTE balance of a qualifying stellar address is represented as:
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)
-then the total upvotes for an asset is defined as:
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG)
-and the total downvotes for an asset is defined as:
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_dva.PNG)
-where
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)
-is the vote balance of a qualifying dVA.
+Represented mathematically:  
+If the VOTE balance of a qualifying stellar address is represented as:  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)  
+then the total upvotes for an asset is defined as:  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG)  
+and the total downvotes for an asset is defined as:  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_dva.PNG)  
+where  
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)  
+is the vote balance of a qualifying dVA.  
 
-It follows then, that the voting result is equal to:
+It follows then, that the voting result is equal to:  
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
 
 ## Activating Voting
