@@ -53,9 +53,9 @@ To meet these concerns we propose the following algorithm for the generation of 
 4. Using [SEP-0005](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md), the set of addresses that span path `m/44'/148'/0'` to path `m/44'/148'/9007199254740991' are considered the uVAs for asset `ABCD`.
 Finding dVAs is done using the same algorithm as described for finding uVAs except that the string `DOWN` is substituted for the string `UP`. Using our earlier example, we would use the value `GA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDDOWN` as the entropy input in step 3 above.
 
-##Calculating The Voting Result
+## Calculating The Voting Result
 Once the set uVAs is known, the following algorithm is followed to find the total upvotes:
-Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2'...` summing all balances of VOTE for addresses that satisfy the following two constraints:
+Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2' ...` and sum all balances of VOTE for addresses that satisfy the following two constraints:
    * The corresponding Stellar account has a VOTE trustline
    * The corresponding Stellar account has no signers (other than the master signer)
    * The corresponding Stellar account has all thresholds (including the master threshold) set to `0`.
