@@ -58,6 +58,7 @@ Finding dVAs is done using the same algorithm as described for finding uVAs exce
 Once the set uVAs is known, the following algorithm is followed to find the total upvotes:  
 Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2' ...` and sum all balances of VOTE for addresses that satisfy the following two constraints:
    * The corresponding Stellar account has a VOTE trustline
+   * The corresponding Stellar account has a trustline to the asset being voted on
    * The corresponding Stellar account has no signers (other than the master signer)
    * The corresponding Stellar account has all thresholds (including the master threshold) set to `0`.
 continue iterating and summing all balances until encountering an account that is has an `XLM` balance equal to `0` (i.e. is not activated). Downvotes are calculated similarly using the set of dVAs found in the previous section. The total voting result is then equal to the total upvotes minus the total downvotes.
@@ -75,13 +76,14 @@ are the vote balance of a qualifying uVA and dVA respectively.
 It follows then, that the voting result is equal to:  
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
 
+Since any VOTE tokens in a valid voting address are considered votes, the act of sending a VOTE token, via payment or path payment constitutes voting on the DAR.
+
 ## Activating Voting
-In order to vote on an asset, a party must determine the voting addresses of the asset using the algorithm above. Of course, we anticipate client applications will pre-calculate these addresses for users in order to support a satisfactory user experience. However, once an asset's VAs have been found, the party may find that one or both to the corresponding Stellar accounts do not actually exist on the blockchain. In this case, the party must activate voting prior to casting a vote. If a party casts a vote prior to activating voting, that vote will not be registered until voting for that asset is activated.
+In order to vote on an asset, a party must determine the voting addresses of the asset using the algorithm above. Of course, we anticipate client applications will pre-calculate these addresses for users in order to support a satisfactory user experience. However, once an asset's VAs have been found, the party may find that one or both to the corresponding Stellar accounts do not actually exist on the Stellar network. In this case, the party must activate voting prior to casting a vote. If a party casts a vote prior to activating voting, that vote will not be registered until voting for that asset is activated.
 
-The process of activating voting involves submitting a transaction to the Stellar network containing the following operations:
-1. Create the dVA account with a balance equal to at least `3 * base reserve`.
-2. Add the VOTE trustline to the dVA account.
-3. 
-
-## Decentralized Asset Ranking Consortium
-> DARC
+The process of activating voting involves submitting a transaction to the Stellar network containing the following operations. In the case where upvoting is desired:
+1. Create the uVA account with a balance equal to at least `4 * base reserve`.
+2. Add the VOTE trustline to the uVA account.
+3. Add the trustline to the uVA account for the asset being voted on.
+4. Set the master threshold to zero.
+If downvoting is desired, then simply proceed with the above 4 operations using a dVA account instead.
