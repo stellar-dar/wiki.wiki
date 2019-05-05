@@ -6,7 +6,9 @@
 - [Philosophy](#philosophy)
 - [VOTE Tokens](#vote-tokens)
 - [Voting Addresses](#voting-addresses)
-- [Generating Voting Addresses](#generating-voting-addresses)
+- [Finding Voting Addresses](#finding-voting-addresses)
+- [Calculating The Voting Result](#calculating-the-voting-result)
+- [Activating Voting](#activating-voting)
 
 ## Abstract
 
