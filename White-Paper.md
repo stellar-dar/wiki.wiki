@@ -87,5 +87,5 @@ The process of activating voting involves submitting a transaction to the Stella
 1. Create the uVA account with a balance equal to at least `4 * base reserve`.
 2. Add the VOTE trustline to the uVA account.
 3. Add the trustline to the uVA account for the asset being voted on.
-4. Set the master threshold to zero.
+4. Set the master threshold to zero.  
 If downvoting is desired, then simply proceed with the above 4 operations using a dVA account instead.
