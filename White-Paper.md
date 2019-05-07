@@ -1,4 +1,4 @@
-> An introductory paper to Decentralized Asset Ranking for the Stellar network (SDAR). Created prior to implementation.
+> An introductory paper to Stellar Decentralized Asset Ranking (SDAR) for the Stellar network. Created prior to implementation.
 
 **Contents**
 
@@ -16,7 +16,7 @@ Since the development of Bitcoin by Satoshi Nakamoto in 2009, decentralized ledg
 
 With the issuance of such a large number of assets on the Stellar network, assessing the trustworthiness of the ever increasing spectrum of assets has become non-trivial. Traders and investors on the [Stellar Decentralized Exchange](https://www.stellar.org/developers/guides/concepts/exchange.html) (SDEX) face an ever more difficult task of sorting through the multitude of assets and assessing them for their trustworthiness so as to avoid the numerous scams that have naturally arisen. As time goes on, distinguishing between honest tokens and scam tokens becomes increasingly more difficult.
 
-The goal of the Stellar Decentralized Asset Ranking is to incentivize parties (i.e. entities operating an account on the Stellar network) to communicate their opinions regarding the trustworthiness of assets democratically, as votes,
+The goal of the Stellar Decentralized Asset Ranking (SDAR) is to incentivize parties (i.e. entities operating an account on the Stellar network) to communicate their opinions regarding the trustworthiness of assets democratically, as votes,
 tally and store the votes trustlessly, decentrally and accessibly in real-time, so that they may be displayed to users of the SDEX universally, regardless of interface or platform.
 
 The hope is that this system will allow the ever growing collection of users on the Stellar network to vote on the individual trustworthiness of the ever growing collection of assets on the network. We expect that the growth of these two collections is correlated - thus allowing the voting mechanism to scale with the number of assets in an organic and democratic fashion.
