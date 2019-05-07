@@ -62,7 +62,7 @@ Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/14
    * The corresponding Stellar account has a VOTE trustline
    * The corresponding Stellar account has a trustline to the asset being voted on
    * The corresponding Stellar account has no signers (other than the master signer)
-   * The corresponding Stellar account has all thresholds (including the master threshold) set to `0`.
+   * The corresponding Stellar account has master signer's weight set to 0.
 
 Iteration tallies all balances until encountering an account that has an `XLM` balance equal to `0` (i.e. has not been activated). Downvotes are calculated similarly using the set of dVAs found in the previous section. The total voting result is then equal to the total upvotes minus the total downvotes.
 
