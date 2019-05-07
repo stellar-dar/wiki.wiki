@@ -69,10 +69,10 @@ Iteration tallies all balances until encountering an account that has an `XLM` b
 **Represented mathematically**:    
 The total upvotes and the total downvotes for an asset are respectively defined as:  
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG) and
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_uva.PNG)
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_dva.PNG)
 
 where  
-![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG) and
+![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_uva.PNG) and
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)  
 are the vote balance of a qualifying uVA and dVA respectively.  
 
