@@ -31,7 +31,7 @@ The design behind SDAR is intended to optimize the following principles prioriti
 
 3. **Simplicity** The SDAR's mechanisms should be as simple as possible, thus ensuring reliability and predictability in its results. 
 
-4. **Availability** The SDAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with the it should be able to do so easily, without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SDAR, should be able to find it on their favorite block explorer without the need to sum transaction results in series.
+4. **Availability** The SDAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with it should be able to do so easily, without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SDAR, should be able to find it on their favorite block explorer without the need to sum transaction results in series.
 
 ## VOTE Tokens
 Central to the the SDAR is a new Stellar VOTE token. Each token represents one vote on the SDAR. Parties must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
