@@ -76,7 +76,7 @@ where
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/vote_dva.PNG)  
 are the vote balance of a qualifying uVA and dVA respectively.  
 
-It follows then, that the voting result is equal to:  
+It follows then, that the voting result is equal to:  (this should be u - d)
 ![VOTE balance](https://github.com/decentralized-asset-ranking/wiki/blob/master/images/sum_vote_net.PNG)
 
 Since any VOTE tokens in a valid voting address are considered votes, the act of sending a VOTE token, via payment or path payment constitutes voting on the SDAR.
