@@ -23,7 +23,7 @@ The hope is that this system will allow the ever growing collection of users on 
 
 ## Philosophy
 
-The design behind SDAR is intended to follow the following principles listed in order of importance. Its design should optimize and prioritize the following principles:
+The design behind SDAR is intended to optimize the following principles prioritized in order of importance:
 
 1. **Democracy** The SDAR should operate democratically. No party on the Stellar network may have an unpredictable advantage over another due to conditions external to the Stellar network. Rather, the voting on the SDAR should be guided by transparent rules applied systematically to all.
 
@@ -31,10 +31,10 @@ The design behind SDAR is intended to follow the following principles listed in 
 
 3. **Simplicity** The SDAR's mechanisms should be as simple as possible, thus ensuring reliability and predictability in its results. 
 
-4. **Availability** The SDAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with the SDAR should be able to easily do so without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SDAR, should be able to find it on their favorite block explorer without the need to sum transaction results in series.
+4. **Availability** The SDAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with the it should be able to do so easily, without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SDAR, should be able to find it on their favorite block explorer without the need to sum transaction results in series.
 
 ## VOTE Tokens
-Central to the the SDAR is a new Stellar asset labeled VOTE. Each VOTE token represents one vote on the SDAR. In order to vote on the SDAR, a party must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
+Central to the the SDAR is a new Stellar VOTE token. Each token represents one vote on the SDAR. Parties must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
 
 ## Voting Addresses
 Voting Addresses (VAs) are the ballot boxes of the SDAR. Every asset has two sets of associated voting addresses, one set for upvoting and the other set for downvoting. These are called the Associated Up Voting Address (uVAs) and the Down Voting Address (dVAs) respectively. VAs for any assets can be generated on Stellar via a known algorithm (see generation guidelines below). To calculate the total votes for any asset, one must first [find all the uVAs and dVAs](#finding-voting-addresses) and then use these addresses to [calculate the voting result for the asset](#calculating-the-voting-result).
