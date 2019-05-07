@@ -58,11 +58,12 @@ Finding dVAs is done using the same algorithm as described for finding uVAs, abo
 
 ## Calculating The Voting Result
 Once the set uVAs is known, the following algorithm is followed to find the total number of upvotes:  
-Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2' ...` and sum the balances of VOTE for every address that satisfy the following two constraints:
+Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2' ...` and sum the balances of VOTE for every address that satisfy the following constraints:
    * The corresponding Stellar account has a VOTE trustline
    * The corresponding Stellar account has a trustline to the asset being voted on
    * The corresponding Stellar account has no signers (other than the master signer)
    * The corresponding Stellar account has all thresholds (including the master threshold) set to `0`.
+
 Iteration tallies all balances until encountering an account that has an `XLM` balance equal to `0` (i.e. has not been activated). Downvotes are calculated similarly using the set of dVAs found in the previous section. The total voting result is then equal to the total upvotes minus the total downvotes.
 
 **Represented mathematically**:    
