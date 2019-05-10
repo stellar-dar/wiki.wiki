@@ -9,6 +9,7 @@
 - [Finding Voting Addresses](#finding-voting-addresses)
 - [Calculating The Voting Result](#calculating-the-voting-result)
 - [Activating Voting](#activating-voting)
+- [Conclusion](#conclusion)
 
 ## Background
 
@@ -34,12 +35,15 @@ The design behind SDAR is intended to optimize the following principles prioriti
 4. **Availability** The SDAR should be as simple as possible to interact with and read from. Applications or users seeking to interact with it should be able to do so easily, without having to run a Stellar node of their own or any custom code. Applications or users seeking to read the state of the SDAR, should be able to find it on their favorite block explorer without the need to sum transaction results in series.
 
 ## VOTE Tokens
+
 Central to the the SDAR is a new Stellar VOTE token. Each token represents one vote on the SDAR. Parties must use the VOTE token to vote (via a payment or path payment operation) for or against any asset on the Stellar network. 100B VOTE tokens will be created and the issuing account locked. VOTE tokens can be exchanged freely on the SDEX.
 
 ## Voting Addresses
+
 Voting Addresses (VAs) are the ballot boxes of the SDAR. Every asset has two sets of associated voting addresses, one set for upvoting and the other set for downvoting. These are called the Associated Up Voting Address (uVAs) and the Down Voting Address (dVAs) respectively. VAs for any assets can be generated on Stellar via a known algorithm (see generation guidelines below). To calculate the total votes for any asset, one must first [find all the uVAs and dVAs](#finding-voting-addresses) and then use these addresses to [calculate the voting result for the asset](#calculating-the-voting-result).
 
 ## Finding Voting Addresses
+
 As mentioned above, **Democracy** is the the most important principle of the SDAR. In order to ensure democratic operation of the SDAR, it is critical to ensure that no party on the Stellar network can prevent voting for any asset on the network. In other words, any party on the Stellar network should be able to upvote or downvote any asset at any time. In constructing a voting address generation algorithm, we need to consider the various methods by which parties might attempt to prevent voting, and ensure those methods are eliminated.
 
 The first factor that would prevent voting on an asset is if the voting addresses are not predetermined. If the generation of voting addresses is relegated only to a specific party or parties (e.g. the asset issuer), then that party could prevent other parties from voting by simply failing to generate and broadcast the addresses. Therefore, the algorithm used to generate voting addresses must be public and deterministic. Should any party on the network want to vote on an asset, they must be able to find that asset's associated addresses (i.e. generate them on their own).
@@ -57,7 +61,8 @@ To meet these concerns we propose the following algorithm for the generation of 
 Finding dVAs is done using the same algorithm as described for finding uVAs, above, except that the string `DOWN` is substituted for the string `UP`. Using our earlier example, we would use the value `GA5XPPWXL22HFFL5K5CE37CEPUHXYGSP3NNWGM6IK6K4C3EFHZFKSANDABCDDOWN` as the entropy input in step 3 above.
 
 ## Calculating The Voting Result
-Once the set uVAs is known, the following algorithm is followed to find the total number of upvotes:  
+
+Once the set uVAs is known, the following algorithm is followed to tally the total number of upvotes:  
 Iterate through the set of uVAs in the following fashion `m/44'/148'/0' m/44'/148'/1' m/44'/148'/2' ...` and sum the balances of VOTE for every address that satisfy the following constraints:
    * The corresponding Stellar account has a VOTE trustline
    * The corresponding Stellar account has a trustline to the asset being voted on
@@ -82,6 +87,7 @@ It follows then, that the voting result is equal to:  (this should be u - d)
 Since any VOTE tokens in a valid voting address are considered votes, the act of sending a VOTE token, via payment or path payment constitutes voting on the SDAR.
 
 ## Activating Voting
+
 In order to vote on an asset, a party must determine the voting addresses of the asset using the algorithm above. Of course, we anticipate client applications will pre-calculate these addresses for users in order to support a satisfactory user experience. However, once an asset's VAs have been found, the party may find that one or both of the corresponding Stellar accounts have not become activated yet on the Stellar network. In this case, the party must activate voting prior to casting a vote. If a party casts a vote prior to activating voting, that vote will not be registered until voting for that asset is activated.
 
 The process of activating voting involves submitting a transaction to the Stellar network containing the following operations. In the case where upvoting is desired:
@@ -91,3 +97,7 @@ The process of activating voting involves submitting a transaction to the Stella
 4. Set the master threshold to zero.
 
 If downvoting is desired, then simply proceed with the above 4 operations using a dVA account instead.
+
+## Conclusion
+
+The Stellar network is challenged by a dearth of reliable information regarding the trustworthiness of assets issued on it. Herein we have presented SDAR, a decentralized, democratic, accurate, simple and highly available system to enable users of the network to vote on the trustworthiness of its assets. The system uses predetermined sets of “ballot boxes” - addresses on the network associated with assets – to which users may send VOTE tokens; the greater the number of tokens sent, the greater the weight of the sentiment in favor or against the respective assets. Using two sets of addresses per asset, as opposed to a single pair of addresses, protects voting and tallying from potential malicious users who might seek to hijack or otherwise tamper with the voting. SDAR is designed to scale well with increased network usage and asset issuance, and improve SDAR’s overall accuracy.
